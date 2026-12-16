@@ -82,6 +82,58 @@ On macOS you can also double-click `run_transcriber_gui.command` (or
   - `Language: EN → NO` — English speech → English transcript + Norwegian transcription
 - Background model loading and processing, timing status, copy translation
 
+## Benchmarks
+
+Measured on Apple M2 (8 CPUs, 8 GB RAM), sequential warm runs, CPUExecutionProvider,
+same ONNX model files for both implementations. Full details and raw JSON reports:
+[`benchmarks/comparison.md`](benchmarks/comparison.md) and `benchmarks/results/`.
+
+### Translation (Norwegian → English, 41 sentences × 3 repeats)
+
+| Metric | Python | C++ |
+|---|---:|---:|
+| BLEU (13a) / chrF / chrF++ / TER | 64.10 / 78.58 / 77.74 / 24.23 | identical |
+| Hypothesis mismatches | 0 / 41 | — |
+| Latency mean / median | 145.2 / 138.7 ms | 147.2 / 140.1 ms |
+| Latency p95 | 217.3 ms | 220.7 ms |
+| Throughput | 6.89 sentences/s | 6.79 sentences/s |
+| Tokens/s | 65.2 | 64.1 |
+| Pre / inference / post | 0.2 / 144.9 / 0.2 ms | 0.0 / 147.2 / 0.0 ms |
+| Peak RSS | 346.7 MB | 571.9 MB |
+
+### Whisper (KV-cache split graph vs legacy fused graph)
+
+| Audio | Python KV median | Python legacy | Speedup | Tokens |
+|---|---:|---:|---:|---:|
+| `demo1.wav` (4.84 s) | **212.4 ms** | 2,917.4 ms | 13.7× | 19 |
+| `demo_long.wav` (8.03 s) | **243.1 ms** | 4,850.3 ms | 20.0× | 31 |
+| `demo.wav` (3.14 s) | **198.2 ms** | 1,951.8 ms | 9.8× | 12 |
+
+Python KV breakdown: encoder 144.8–148.7 ms (incl. feature extraction), prefill 18.6–18.8 ms,
+decode 31.2–79.1 ms. C++ `cpp_demo` whisper timer includes feature extraction (~140 ms) +
+KV inference (~170–200 ms): 317.7–345.2 ms median.
+
+### End-to-end (Whisper + translate, median)
+
+| Audio | Python (KV + translator) | C++ (`cpp_demo`, KV) |
+|---|---:|---:|
+| `demo1.wav` | 216.8 + 293.8 = **511.1 ms** | 336.4 + 301.2 = 637.7 ms |
+| `demo_long.wav` | 252.8 + 480.2 = **734.4 ms** | 345.2 + 267.5 = 612.8 ms |
+| `demo.wav` | 202.7 + 189.0 = **392.4 ms** | 317.7 + 185.7 = 503.4 ms |
+
+Reproduce:
+
+```bash
+# Python
+python python/translator/benchmark.py --repeats 3 --output benchmarks/results/translator_python.json
+python python/onnx_export/benchmark_whisper.py --audio python/samples/demo1.wav --repeats 5
+
+# C++
+./cpp/build/translator_benchmark --repeats 3 --output benchmarks/results/translator_cpp_raw.json
+python3 cpp/bench/score_benchmark.py benchmarks/results/translator_cpp_raw.json \
+    --output benchmarks/results/translator_cpp.json
+```
+
 ## Python project
 
 ```bash
