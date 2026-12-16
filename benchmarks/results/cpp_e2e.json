@@ -1,0 +1,20 @@
+{
+  "demo1.wav": {
+    "whisper_ms": 336.4,
+    "transformer_ms": 301.2,
+    "total_ms": 637.7,
+    "translation": "Peter, this is Ole, he's from Bergen, but he lives in Oslo."
+  },
+  "demo_long.wav": {
+    "whisper_ms": 345.2,
+    "transformer_ms": 267.5,
+    "total_ms": 612.8,
+    "translation": "He's from Oslo, he's from Bergen, but he lives in Oslo."
+  },
+  "demo.wav": {
+    "whisper_ms": 317.7,
+    "transformer_ms": 185.7,
+    "total_ms": 503.4,
+    "translation": "Ole, this is Peter, he's from Oslo."
+  }
+}

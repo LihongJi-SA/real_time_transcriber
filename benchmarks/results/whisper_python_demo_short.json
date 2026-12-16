@@ -1,0 +1,65 @@
+{
+  "audio": "samples/demo.wav",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "kv_cache": {
+    "load_s": 0.5808039996773005,
+    "median_ms": 198.21233255788684,
+    "mean_ms": 197.96411087736487,
+    "min_ms": 196.7075001448393,
+    "max_ms": 198.9724999293685,
+    "encoder_ms": 148.70016556233168,
+    "prefill_ms": 18.78075022250414,
+    "decode_ms": 31.150207854807377,
+    "decoder_steps": 12,
+    "generated_tokens": 12,
+    "tokens_per_second": 60.541137098497465,
+    "token_ids": [
+      50258,
+      50288,
+      50359,
+      50363,
+      33965,
+      11,
+      47126,
+      1189,
+      6508,
+      13,
+      7820,
+      1189,
+      6600,
+      8875,
+      752,
+      13
+    ],
+    "text": " Ole, dette er Peter. Han er fra Oslo."
+  },
+  "legacy": {
+    "load_s": 0.15189974987879395,
+    "median_ms": 1951.8397082574666,
+    "mean_ms": 1957.8337084191542,
+    "min_ms": 1945.818374864757,
+    "max_ms": 1975.8430421352386,
+    "calls_per_sentence": 13,
+    "generated_tokens": 12,
+    "tokens_per_second": 6.148045840666484,
+    "token_ids": [
+      33965,
+      11,
+      47126,
+      1189,
+      6508,
+      13,
+      7820,
+      1189,
+      6600,
+      8875,
+      752,
+      13
+    ],
+    "text_parity": true,
+    "token_parity": true,
+    "speedup": 9.847216280992216
+  }
+}

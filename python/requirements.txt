@@ -1,0 +1,16 @@
+numpy
+torch
+transformers
+onnxruntime
+onnx
+scipy
+soundfile
+sacrebleu
+SpeechRecognition
+pyaudio
+git+https://github.com/openai/whisper.git
+
+# Optional: only needed to re-export the split KV-cache ONNX model (python/onnx_export/export.py).
+# Tested with: optimum[exporters,onnxruntime]==1.24.0 transformers==4.46.3 torch==2.6.0
+# (transformers 5.x breaks optimum 1.24; torch 2.15 changed ONNX external-data handling)
+# optimum[exporters,onnxruntime]

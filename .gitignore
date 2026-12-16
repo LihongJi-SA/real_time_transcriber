@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+.DS_Store
+
+# C++ build output
+build/
+cmake-build-*/
+CMakeUserPresets.json
+*.o
+*.dylib
+*.so
+*.a
+
+# Large models and media assets (kept on disk, not in git)
+models/
+python/models/
+cpp/models/
+python/samples/*.wav
+python/samples/*.mp4
+cpp/samples/*.wav
+cpp/samples/*.mp4
+
+# VS Code
+.vscode/

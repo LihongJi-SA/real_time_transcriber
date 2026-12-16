@@ -1,0 +1,7 @@
+onnxruntime
+numpy
+scipy
+soundfile
+SpeechRecognition
+pyaudio
+transformers==4.46.3
