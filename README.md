@@ -43,6 +43,21 @@ The model weights are stored once under `Transcriber/models/`; both `python/mode
 and `cpp/models` are symlinks to that shared directory. Code, third_party scripts and
 samples are separated per project. Models and media samples are gitignored.
 
+## Model weights
+
+The large ONNX model weights are not stored in git. Download them from the GitHub release:
+
+**https://github.com/LihongJi-SA/real_time_transcriber/releases/tag/models-v1**
+
+```bash
+# from the repository root
+curl -L -O https://github.com/LihongJi-SA/real_time_transcriber/releases/download/models-v1/models-v1.tar.gz
+tar -xzf models-v1.tar.gz     # creates models/ at the project root
+```
+
+`python/models` and `cpp/models` are symlinks to this `models/` directory.
+The release also includes `models-v1.sha256` to verify the archive.
+
 ## Run the transcriber window (GUI)
 
 Requirements: Python dependencies installed in `python/` (`python/requirements-gui.txt`;
